@@ -53,3 +53,4 @@ void fetch_data();
 IN_PROC inst_get_processor(in_type type);
 u8 cpu_get_ie_register();
 void cpu_set_ie_register(u8 value);
+cpu_registers *cpu_get_regs();
