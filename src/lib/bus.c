@@ -1,5 +1,8 @@
 #include <bus.h>
 #include <cart.h>
+#include <ram.h>
+
+#include "cpu.h"
 
 /*
     Game Boy Memory Map
@@ -26,8 +29,43 @@ u8 bus_read(u16 address)
         // ROM Date
         return cart_read(address);
     }
-    printf("UNSUPPORTED bus_read(%04X)\n", address);
-    NO_IMPL
+    else if (address < 0xA000) {
+        //Char/Map Data
+        //TODO
+        printf("UNSUPPORTED bus_read(%04X)\n", address);
+        NO_IMPL
+    } else if (address < 0xC000) {
+        //Cartridge Ram
+        return cart_read(address);
+    }
+    else if (address < 0xE000) {
+        //WRAM (Working RAM)
+        return wram_read(address);
+    }
+    else if (address < 0xFE00) {
+        //reserved echo ram...
+    } else if (address < 0xFEA0) {
+        //OAM
+        //TODO
+        printf("UNSUPPORTED bus_read(%04X)\n", address);
+        NO_IMPL
+    }
+    else if (address < 0xFF00) {
+        //reserved unused...
+    }
+    else if (address < 0xFF80) {
+        //IO Registers
+        //TODO
+        printf("UNSUPPORTED bus_read(%04X)\n", address);
+        //NO_IMPL
+    }
+    else if (address == 0xFFFF) {
+        // CPU ENABLE REGISTER..
+        return cpu_get_ie_register();
+    }
+
+    return hram_read(address);
+
 }
 void bus_write(u16 address, u8 value)
 {
@@ -36,10 +74,45 @@ void bus_write(u16 address, u8 value)
         // ROM Date
         cart_write(address, 1);
         return;
+    }else if (address < 0xA000) {
+        //Char/Map Data
+        //TODO
+        printf("UNSUPPORTED bus_write(%04X)\n", address);
+        NO_IMPL
+    } else if (address < 0xC000) {
+        //Cartridge Ram
+        cart_write(address, value);
     }
-
-    printf("UNSUPPORTED bus_write(%04X)\n", address);
-    //NO_IMPL
+    else if (address < 0xE000) {
+        //WRAM (Working RAM)
+        wram_write(address, value);
+    }
+    else if (address < 0xFE00) {
+        //reserved echo ram...
+        //TODO
+        printf("UNSUPPORTED bus_write(%04X)\n", address);
+        NO_IMPL
+    }
+    else if (address < 0xFEA0) {
+        //OAM
+        //TODO
+        printf("UNSUPPORTED bus_write(%04X)\n", address);
+        NO_IMPL
+    } else if (address < 0xFF00) {
+        //reserved unused...
+    }
+    else if (address < 0xFF80) {
+        //IO Registers
+        //TODO
+        printf("UNSUPPORTED bus_write(%04X)\n", address);
+        //NO_IMPL
+    }
+    else if (address == 0xFFFF) {
+        // CPU SET ENABLE REGISTER..
+        cpu_set_ie_register(value);
+    }else {
+        hram_write(address, value);
+    }
 }
 
 void bus_write16(u16 address, u16 value)

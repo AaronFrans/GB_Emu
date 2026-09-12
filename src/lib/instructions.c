@@ -120,11 +120,13 @@ static instruction instructions[0x100] = {
     [0xC3] = {.type = IN_JP, .mode = AM_D16},
 
     //0xEX
+    [0xE0] = {.type = IN_LDH, .mode = AM_A8_R, .reg_1 = RT_NONE, .reg_2 = RT_A},
     [0xE2] = {.type = IN_LD, .mode = AM_MR_R, .reg_1 = RT_C, .reg_2 = RT_A},
     [0xEA] = {.type = IN_LD, .mode = AM_A16_R, .reg_1 = RT_NONE, .reg_2 = RT_A},
 
 
     //0xFX
+    [0xF0] = {.type = IN_LDH, .mode = AM_R_A8, .reg_1 = RT_A},
     [0xF2] = {.type = IN_LD, .mode = AM_R_MR, .reg_1 = RT_A, .reg_2 = RT_C},
     [0xF3] = {.type = IN_DI},
     [0xFA] = {.type = IN_LD, .mode = AM_R_A16, .reg_1 = RT_A},

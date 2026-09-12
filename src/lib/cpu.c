@@ -34,10 +34,10 @@ bool cpu_step()
         fetch_instruction();
         fetch_data();
 
-        printf("%04X: %-7s (%02X %02X %02X) A: %02X B: %02X C: %02X\n",
+        printf("%04X: %-7s (%02X %02X %02X) A: %02X BC: %02X%02X DE: %02X%02X HL: %02X%02X\n",
             pc, inst_name(cpu_ctx.cur_inst->type), cpu_ctx.cur_opcode,
             bus_read(pc + 1), bus_read(pc + 2),
-            cpu_ctx.regs.a, cpu_ctx.regs.b, cpu_ctx.regs.c);
+            cpu_ctx.regs.a, cpu_ctx.regs.b, cpu_ctx.regs.c, cpu_ctx.regs.d, cpu_ctx.regs.e, cpu_ctx.regs.h, cpu_ctx.regs.l);
 
         if (cpu_ctx.cur_inst == NULL) {
             printf("Instruction not known! %02X\n", cpu_ctx.cur_opcode);
@@ -46,4 +46,12 @@ bool cpu_step()
         execute();
     }
     return true;
+}
+
+
+u8 cpu_get_ie_register() {
+    return cpu_ctx.ie_register;
+}
+void cpu_set_ie_register(u8 value) {
+    cpu_ctx.ie_register = value;
 }
